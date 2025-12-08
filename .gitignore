@@ -6,8 +6,8 @@ src/files.h
 src/filetypes.h
 src/bin2c
 src/gophernicus
+src/config.h
 Makefile
-config.h
 
 README
 README.options
