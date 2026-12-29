@@ -1,4 +1,5 @@
 name: GitHub CI
+permissions: {}
 
 on:
   push:
