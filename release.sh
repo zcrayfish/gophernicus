@@ -14,7 +14,8 @@ cd "${TMPDIR}/gophernicus-${RELEASE}"
 # Remove build leftovers etc
 rm -rf src/*.o src/files.h src/filetypes.h src/bin2c src/gophernicus Makefile README README.options
 # Remove things
-rm -rf .git .gitignore .travis .travis.yml release.sh
+### TODO: .ci tests should probably be run before deleting .ci ###
+rm -rf .git .gitignore .ci release.sh
 
 # Change readme for devel
 sed -i '/The master branch is rolling Development/d' README.md

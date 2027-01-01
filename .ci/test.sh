@@ -10,58 +10,58 @@ if uname | grep -q 'Darwin' ; then
 fi
 
 mkdir -p "${TEMPDIR}"
-cp .travis/test.gophermap "${TEMPDIR}/gophermap"
+cp .ci/test.gophermap "${TEMPDIR}/gophermap"
 chmod 755 "${TEMPDIR}"
 chmod 644 "${TEMPDIR}/gophermap"
 
 #test 1, test a basic gophermap,
 printf "\n" | src/gophernicus -h test.invalid -nf -nu -nv -nx -nf -nd -nr -r "${TEMPDIR}" > "${TEMPDIR}"/test1.output
-if ! cmp .travis/test1.answer "${TEMPDIR}/test1.output" ; then
+if ! cmp .ci/test1.answer "${TEMPDIR}/test1.output" ; then
     echo test1 round1 FAILED, test info saved at "${TEMPDIR}", diff between expected output and actual output:
-    diff .travis/test1.answer "${TEMPDIR}/test1.output"
+    diff .ci/test1.answer "${TEMPDIR}/test1.output"
     exit 1
 else
    echo test1 round1 passed
 fi
 printf "\r\n" | src/gophernicus -h test.invalid -nf -nu -nv -nx -nf -nd -nr -r "${TEMPDIR}" > "${TEMPDIR}"/test1.output
-if ! cmp .travis/test1.answer "${TEMPDIR}/test1.output" ; then
+if ! cmp .ci/test1.answer "${TEMPDIR}/test1.output" ; then
     echo test1 round2 FAILED, test info saved at "${TEMPDIR}", diff between expected output and actual output:
-    diff .travis/test1.answer "${TEMPDIR}/test1.output"
+    diff .ci/test1.answer "${TEMPDIR}/test1.output"
     exit 1
 else
    echo test1 round2 passed
 fi
 #test 1, test a basic gophermap
 printf "/\n" | src/gophernicus -h test.invalid -nf -nu -nv -nx -nf -nd -nr -r "${TEMPDIR}" > "${TEMPDIR}"/test1.output
-if ! cmp .travis/test1.answer "${TEMPDIR}/test1.output" ; then
+if ! cmp .ci/test1.answer "${TEMPDIR}/test1.output" ; then
     echo test1 round3 FAILED, test info saved at "${TEMPDIR}", diff between expected output and actual output:
-    diff .travis/test1.answer "${TEMPDIR}/test1.output"
+    diff .ci/test1.answer "${TEMPDIR}/test1.output"
     exit 1
 else
    echo test1 round3 passed
 fi
 printf "/\r\n" | src/gophernicus -h test.invalid -nf -nu -nv -nx -nf -nd -nr -r "${TEMPDIR}" > "${TEMPDIR}"/test1.output
-if ! cmp .travis/test1.answer "${TEMPDIR}/test1.output" ; then
+if ! cmp .ci/test1.answer "${TEMPDIR}/test1.output" ; then
     echo test1 round4 FAILED, test info saved at "${TEMPDIR}", diff between expected output and actual output:
-    diff .travis/test1.answer "${TEMPDIR}/test1.output"
+    diff .ci/test1.answer "${TEMPDIR}/test1.output"
     exit 1
 else
    echo test1 round4 passed
 fi
 #test 1, test a basic gophermap
 printf "GET /\n" | src/gophernicus -h test.invalid -nf -nu -nv -nx -nf -nd -nr -r "${TEMPDIR}" > "${TEMPDIR}"/test1.output
-if ! cmp .travis/test1.answer "${TEMPDIR}/test1.output" ; then
+if ! cmp .ci/test1.answer "${TEMPDIR}/test1.output" ; then
     echo test1 round5 FAILED, test info saved at "${TEMPDIR}", diff between expected output and actual output:
-    diff .travis/test1.answer "${TEMPDIR}/test1.output"
+    diff .ci/test1.answer "${TEMPDIR}/test1.output"
     exit 1
 else
    echo test1 round5 passed
 fi
 #test 1, test a basic gophermap
 printf "GET /\r\n" | src/gophernicus -h test.invalid -nf -nu -nv -nx -nf -nd -nr -r "${TEMPDIR}" > "${TEMPDIR}"/test1.output
-if ! cmp .travis/test1.answer "${TEMPDIR}/test1.output" ; then
+if ! cmp .ci/test1.answer "${TEMPDIR}/test1.output" ; then
     echo test1 round6 FAILED, test info saved at "${TEMPDIR}", diff between expected output and actual output:
-    diff .travis/test1.answer "${TEMPDIR}/test1.output"
+    diff .ci/test1.answer "${TEMPDIR}/test1.output"
     exit 1
 else
    echo test1 round6 passed
@@ -69,9 +69,9 @@ fi
 
 #test 2 test a non-existant file
 printf "FAKEFILE\n" | src/gophernicus -h test.invalid -nf -nu -nv -nx -nf -nd -nr -r "${TEMPDIR}" > "${TEMPDIR}"/test2.output
-if ! cmp .travis/test2.answer "${TEMPDIR}/test2.output" ; then
+if ! cmp .ci/test2.answer "${TEMPDIR}/test2.output" ; then
     echo test2 round1 FAILED, test info saved at "${TEMPDIR}", diff between expected output and actual output:
-    diff .travis/test2.answer "${TEMPDIR}/test2.output"
+    diff .ci/test2.answer "${TEMPDIR}/test2.output"
     exit 1
 else
    echo test2 round1 passed
@@ -79,9 +79,9 @@ fi
 
 #test 2 test a non-existant file
 printf "FAKEFILE\r\n" | src/gophernicus -h test.invalid -nf -nu -nv -nx -nf -nd -nr -r "${TEMPDIR}" > "${TEMPDIR}"/test2.output
-if ! cmp .travis/test2.answer "${TEMPDIR}/test2.output" ; then
+if ! cmp .ci/test2.answer "${TEMPDIR}/test2.output" ; then
     echo test2 round2 FAILED, test info saved at "${TEMPDIR}", diff between expected output and actual output:
-    diff .travis/test2.answer "${TEMPDIR}/test2.output"
+    diff .ci/test2.answer "${TEMPDIR}/test2.output"
     exit 1
 else
    echo test2 round2 passed
@@ -89,9 +89,9 @@ fi
 
 #test 2 test a non-existant file
 printf "/FAKEFILE\n" | src/gophernicus -h test.invalid -nf -nu -nv -nx -nf -nd -nr -r "${TEMPDIR}" > "${TEMPDIR}"/test2.output
-if ! cmp .travis/test2.answer "${TEMPDIR}/test2.output" ; then
+if ! cmp .ci/test2.answer "${TEMPDIR}/test2.output" ; then
     echo test2 round3 FAILED, test info saved at "${TEMPDIR}", diff between expected output and actual output:
-    diff .travis/test2.answer "${TEMPDIR}/test2.output"
+    diff .ci/test2.answer "${TEMPDIR}/test2.output"
     exit 1
 else
    echo test2 round3 passed
@@ -99,9 +99,9 @@ fi
 
 #test 2 test a non-existant file
 printf "/FAKEFILE\r\n" | src/gophernicus -h test.invalid -nf -nu -nv -nx -nf -nd -nr -r "${TEMPDIR}" > "${TEMPDIR}"/test2.output
-if ! cmp .travis/test2.answer "${TEMPDIR}/test2.output" ; then
+if ! cmp .ci/test2.answer "${TEMPDIR}/test2.output" ; then
     echo test2 round4 FAILED, test info saved at "${TEMPDIR}", diff between expected output and actual output:
-    diff .travis/test2.answer "${TEMPDIR}/test2.output"
+    diff .ci/test2.answer "${TEMPDIR}/test2.output"
     exit 1
 else
    echo test2 round4 passed
@@ -117,33 +117,33 @@ do
   touch "${TEMPDIR}/extensions/empty.${ext}"
 done
 printf "extensions\n" | src/gophernicus -h test.invalid -nf -nu -nv -nx -nf -nd -nr -r "${TEMPDIR}" > "${TEMPDIR}"/test4.output
-if ! cmp .travis/test4.answer "${TEMPDIR}"/test4.output ; then
+if ! cmp .ci/test4.answer "${TEMPDIR}"/test4.output ; then
     echo test4 round1 FAILED, diff between expected and actual output
-    diff .travis/test4.answer "${TEMPDIR}"/test4.output
+    diff .ci/test4.answer "${TEMPDIR}"/test4.output
     exit 1
 else
    echo test4 round1 passed
 fi
 printf "extensions\r\n" | src/gophernicus -h test.invalid -nf -nu -nv -nx -nf -nd -nr -r "${TEMPDIR}" > "${TEMPDIR}"/test4.output
-if ! cmp .travis/test4.answer "${TEMPDIR}"/test4.output ; then
+if ! cmp .ci/test4.answer "${TEMPDIR}"/test4.output ; then
     echo test4 round2 FAILED, diff between expected and actual output
-    diff .travis/test4.answer "${TEMPDIR}"/test4.output
+    diff .ci/test4.answer "${TEMPDIR}"/test4.output
     exit 1
 else
    echo test4 round2 passed
 fi
 printf "/extensions\n" | src/gophernicus -h test.invalid -nf -nu -nv -nx -nf -nd -nr -r "${TEMPDIR}" > "${TEMPDIR}"/test4.output
-if ! cmp .travis/test4.answer "${TEMPDIR}"/test4.output ; then
+if ! cmp .ci/test4.answer "${TEMPDIR}"/test4.output ; then
     echo test4 round3 FAILED, diff between expected and actual output
-    diff .travis/test4.answer "${TEMPDIR}"/test4.output
+    diff .ci/test4.answer "${TEMPDIR}"/test4.output
     exit 1
 else
    echo test4 round3 passed
 fi
 printf "GET /extensions\n" | src/gophernicus -h test.invalid -nf -nu -nv -nx -nf -nd -nr -r "${TEMPDIR}" > "${TEMPDIR}"/test4.output
-if ! cmp .travis/test4.answer "${TEMPDIR}"/test4.output ; then
+if ! cmp .ci/test4.answer "${TEMPDIR}"/test4.output ; then
     echo test4 round5 FAILED, diff between expected and actual output
-    diff .travis/test4.answer "${TEMPDIR}"/test4.output
+    diff .ci/test4.answer "${TEMPDIR}"/test4.output
     exit 1
 else
    echo test4 round5 passed
@@ -174,49 +174,49 @@ echo 'begin 644 fake.file' > "${TEMPDIR}"/magic/uuencode
 printf 'begin-base64 644 fake.file\nCg==\n====' > "${TEMPDIR}"/magic/uuencodeb64
 echo 'This is a plain text file I guess' > "${TEMPDIR}"/magic/unknown
 printf "magic\n" | src/gophernicus -h test.invalid -nf -nu -nv -nx -nf -nd -nr -r "${TEMPDIR}" > "${TEMPDIR}"/test5.output
-if ! cmp .travis/test5.answer "${TEMPDIR}/test5.output" ; then
+if ! cmp .ci/test5.answer "${TEMPDIR}/test5.output" ; then
     echo test5 round1 FAILED, diff between expected and actual output
-    diff .travis/test5.answer "${TEMPDIR}/test5.output"
+    diff .ci/test5.answer "${TEMPDIR}/test5.output"
     exit 1
 else
    echo test5 round1 passed
 fi
 printf "magic\r\n" | src/gophernicus -h test.invalid -nf -nu -nv -nx -nf -nd -nr -r "${TEMPDIR}" > "${TEMPDIR}"/test5.output
-if ! cmp .travis/test5.answer "${TEMPDIR}/test5.output" ; then
+if ! cmp .ci/test5.answer "${TEMPDIR}/test5.output" ; then
     echo test5 round2 FAILED, diff between expected and actual output
-    diff .travis/test5.answer "${TEMPDIR}/test5.output"
+    diff .ci/test5.answer "${TEMPDIR}/test5.output"
     exit 1
 else
    echo test5 round2 passed
 fi
 printf "/magic\n" | src/gophernicus -h test.invalid -nf -nu -nv -nx -nf -nd -nr -r "${TEMPDIR}" > "${TEMPDIR}"/test5.output
-if ! cmp .travis/test5.answer "${TEMPDIR}/test5.output" ; then
+if ! cmp .ci/test5.answer "${TEMPDIR}/test5.output" ; then
     echo test5 round3 FAILED, diff between expected and actual output
-    diff .travis/test5.answer "${TEMPDIR}/test5.output"
+    diff .ci/test5.answer "${TEMPDIR}/test5.output"
     exit 1
 else
    echo test5 round3 passed
 fi
 printf "/magic\r\n" | src/gophernicus -h test.invalid -nf -nu -nv -nx -nf -nd -nr -r "${TEMPDIR}" > "${TEMPDIR}"/test5.output
-if ! cmp .travis/test5.answer "${TEMPDIR}/test5.output" ; then
+if ! cmp .ci/test5.answer "${TEMPDIR}/test5.output" ; then
     echo test5 round4 FAILED, diff between expected and actual output
-    diff .travis/test5.answer "${TEMPDIR}/test5.output"
+    diff .ci/test5.answer "${TEMPDIR}/test5.output"
     exit 1
 else
    echo test5 round4 passed
 fi
 printf "GET /magic\n" | src/gophernicus -h test.invalid -nf -nu -nv -nx -nf -nd -nr -r "${TEMPDIR}" > "${TEMPDIR}"/test5.output
-if ! cmp .travis/test5.answer "${TEMPDIR}/test5.output" ; then
+if ! cmp .ci/test5.answer "${TEMPDIR}/test5.output" ; then
     echo test5 round5 FAILED, diff between expected and actual output
-    diff .travis/test5.answer "${TEMPDIR}/test5.output"
+    diff .ci/test5.answer "${TEMPDIR}/test5.output"
     exit 1
 else
    echo test5 round5 passed
 fi
 printf "GET /magic\r\n" | src/gophernicus -h test.invalid -nf -nu -nv -nx -nf -nd -nr -r "${TEMPDIR}" > "${TEMPDIR}"/test5.output
-if ! cmp .travis/test5.answer "${TEMPDIR}/test5.output" ; then
+if ! cmp .ci/test5.answer "${TEMPDIR}/test5.output" ; then
     echo test5 round6 FAILED, diff between expected and actual output
-    diff .travis/test5.answer "${TEMPDIR}/test5.output"
+    diff .ci/test5.answer "${TEMPDIR}/test5.output"
     exit 1
 else
    echo test5 round6 passed
@@ -233,10 +233,10 @@ if [ "$(id -u)" -ne 0 ]; then
   fi
 else
   printf "/\r\n" | src/gophernicus -h test.invalid -nf -nu -nv -nx -nf -nd -r "${TEMPDIR}" > "${TEMPDIR}"/test6.output
-if ! cmp .travis/test6.answer "${TEMPDIR}/test6.output" ; then
+if ! cmp .ci/test6.answer "${TEMPDIR}/test6.output" ; then
     echo "test6 FAILED, diff between expected and actual output"
     echo "DANGER DANGER DANGER, this gophernicus is UNSAFE to use in production!"
-    diff .travis/test6.answer "${TEMPDIR}/test6.output"
+    diff .ci/test6.answer "${TEMPDIR}/test6.output"
     exit 1
   else
     echo test6 passed
