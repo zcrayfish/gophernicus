@@ -9,7 +9,7 @@ sempty.aiff	/extensions/empty.aiff	test.invalid	70
 ;empty.asf	/extensions/empty.asf	test.invalid	70
 ;empty.avi	/extensions/empty.avi	test.invalid	70
 9empty.bin	/extensions/empty.bin	test.invalid	70
-Iempty.bmp	/extensions/empty.bmp	test.invalid	70
+0empty.bmp	/extensions/empty.bmp	test.invalid	70
 0empty.bz2	/extensions/empty.bz2	test.invalid	70
 0empty.c	/extensions/empty.c	test.invalid	70
 0empty.conf	/extensions/empty.conf	test.invalid	70
@@ -26,7 +26,7 @@ dempty.docx	/extensions/empty.docx	test.invalid	70
 0empty.htm	/extensions/empty.htm	test.invalid	70
 0empty.html	/extensions/empty.html	test.invalid	70
 cempty.ical	/extensions/empty.ical	test.invalid	70
-Iempty.ico	/extensions/empty.ico	test.invalid	70
+0empty.ico	/extensions/empty.ico	test.invalid	70
 cempty.ics	/extensions/empty.ics	test.invalid	70
 9empty.iso	/extensions/empty.iso	test.invalid	70
 0empty.jfif	/extensions/empty.jfif	test.invalid	70
@@ -54,8 +54,8 @@ Iempty.pcx	/extensions/empty.pcx	test.invalid	70
 0empty.pdf	/extensions/empty.pdf	test.invalid	70
 0empty.php	/extensions/empty.php	test.invalid	70
 0empty.php3	/extensions/empty.php3	test.invalid	70
-:empty.pic	/extensions/empty.pic	test.invalid	70
-:empty.pict	/extensions/empty.pict	test.invalid	70
+0empty.pic	/extensions/empty.pic	test.invalid	70
+0empty.pict	/extensions/empty.pict	test.invalid	70
 0empty.pl	/extensions/empty.pl	test.invalid	70
 0empty.png	/extensions/empty.png	test.invalid	70
 dempty.ppt	/extensions/empty.ppt	test.invalid	70

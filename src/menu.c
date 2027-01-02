@@ -203,12 +203,35 @@ char gopher_filetype(state *st, char *file, char magic)
 	buf[i] = '\0';
 	fclose(fp);
 
+	/* BMP images */
+	if (memcmp(buf, "BM", 2) == MATCH &&
+		(memcmp(buf + 26, "\1\0", 2) == MATCH ||
+		memcmp(buf + 22, "\1\0", 2) == MATCH))
+		return TYPE_IMAGE;
+
 	/* GIF images */
 	if (sstrncmp(buf, "GIF89a") == MATCH ||
 		sstrncmp(buf, "GIF87a") == MATCH) return TYPE_GIF;
 
+	/* ICO images */
+	if (i >= 6 &&
+    		memcmp(buf, "\000\000\001\000", 4) == MATCH &&
+		(buf[4] != 0 || buf[5] != 0)) return TYPE_IMAGE;
+
 	/* JPEG images */
 	if (sstrncmp(buf, "\377\330\377") == MATCH) return TYPE_IMAGE;
+
+	/* PICT v1 images */
+	if (i >= 524 &&
+	    memcmp(buf + 522, "\021\001", 2) == MATCH &&
+	    (memcmp(buf, "DRWGMD", 6) == MATCH ||
+	     memcmp(buf, "DRWGD2", 6) == MATCH ||
+	     memcmp(buf, "\0\0\0\0\0\0", 6) == MATCH))
+	    return TYPE_GOPHERPLUS_IMAGE;
+
+	/* PICT v2 images */
+	if (memcmp(buf + 522, "\0\021\002\377\014\0", 6) == MATCH)
+	    return TYPE_GOPHERPLUS_IMAGE;
 
 	/* PNG images */
 	if (sstrncmp(buf, "\211PNG") == MATCH) return TYPE_IMAGE;

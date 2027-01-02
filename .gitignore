@@ -8,6 +8,7 @@ src/bin2c
 src/gophernicus
 src/config.h
 Makefile
+Makefile-e
 
 README
 README.options
