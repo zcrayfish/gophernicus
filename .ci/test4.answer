@@ -71,7 +71,7 @@ hempty.rss	/extensions/empty.rss	test.invalid	70
 0empty.sh	/extensions/empty.sh	test.invalid	70
 9empty.so	/extensions/empty.so	test.invalid	70
 hempty.svg	/extensions/empty.svg	test.invalid	70
-5empty.tar	/extensions/empty.tar	test.invalid	70
+0empty.tar	/extensions/empty.tar	test.invalid	70
 0empty.tcl	/extensions/empty.tcl	test.invalid	70
 0empty.tgz	/extensions/empty.tgz	test.invalid	70
 0empty.tif	/extensions/empty.tif	test.invalid	70

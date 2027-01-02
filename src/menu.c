@@ -317,6 +317,11 @@ char gopher_filetype(state *st, char *file, char magic)
 	/* BINHEX4 file */
 	if (sstrncmp(buf, "(This file must be converted with BinHex") == MATCH) return TYPE_BINHEX4;
 
+	/* TAR archives post-1988; won't read the earlier 1979-1988 version  */
+	if (memcmp(buf + 257, "ustar\0", 6) == MATCH ||
+	    memcmp(buf + 257, "ustar ", 6) == MATCH)
+	    return TYPE_GZIP;
+
 	/* ZIP archives */
 	if (memcmp(buf, "PK\003\004", 4) == MATCH ||
 	    memcmp(buf, "PK\005\006", 4) == MATCH ||
