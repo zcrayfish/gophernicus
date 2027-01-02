@@ -236,9 +236,9 @@ char gopher_filetype(state *st, char *file, char magic)
 	/* PNG images */
 	if (sstrncmp(buf, "\211PNG") == MATCH) return TYPE_IMAGE;
 
-	/* XPM image */                                                                                                                                                          
+	/* XPM image */
 	if (sstrncmp(buf, "/* XPM */") == MATCH) return TYPE_IMAGE;
-	
+
 	/* TIFF images */
 	if (memcmp(buf, "\111\111\052\0", 4) == MATCH) return TYPE_GOPHERPLUS_IMAGE;
 	if (memcmp(buf, "\111\111\053\0", 4) == MATCH) return TYPE_GOPHERPLUS_IMAGE;
@@ -295,7 +295,7 @@ char gopher_filetype(state *st, char *file, char magic)
 	if (sstrncmp(buf, "\377\373") == MATCH) return TYPE_SOUND;
 	if (sstrncmp(buf, "\377\363") == MATCH) return TYPE_SOUND;
 	if (sstrncmp(buf, "\377\362") == MATCH) return TYPE_SOUND;
-	
+
 	/* Some video formats */
 	/* matroska/webm */
 	if (sstrncmp(buf, "\032\105\337\243") == MATCH) return TYPE_GOPHERPLUS_MOVIE;
@@ -309,7 +309,9 @@ char gopher_filetype(state *st, char *file, char magic)
 	if (memcmp(buf, "\0\0\0\x40\x66\x74\x79\x70", 8) == MATCH) return TYPE_GOPHERPLUS_MOVIE;
 
 	/* UUENCODED file; we only look for ones that are user readable, otherwise assume nonsense */
-	if (sstrncmp(buf, "begin ") == MATCH) return TYPE_UUENCODED;
+	if (sstrncmp(buf, "begin ") == MATCH &&
+	    buf[6] >= '0' && buf[6] <= '7')
+	    return TYPE_UUENCODED;
 	if (sstrncmp(buf, "begin-base64 ") == MATCH) return TYPE_UUENCODED;
 
 	/* BINHEX4 file */
@@ -320,7 +322,7 @@ char gopher_filetype(state *st, char *file, char magic)
 	    memcmp(buf, "PK\005\006", 4) == MATCH ||
 	    memcmp(buf, "PK\007\010", 4) == MATCH)
 	    return TYPE_GZIP;
-	
+
 	/* Unknown content - binary or text? */
 	if (memchr(buf, '\0', i)) return TYPE_BINARY;
 	return st->default_filetype;
