@@ -314,6 +314,12 @@ char gopher_filetype(state *st, char *file, char magic)
 
 	/* BINHEX4 file */
 	if (sstrncmp(buf, "(This file must be converted with BinHex") == MATCH) return TYPE_BINHEX4;
+
+	/* ZIP archives */
+	if (memcmp(buf, "PK\003\004", 4) == MATCH ||
+	    memcmp(buf, "PK\005\006", 4) == MATCH ||
+	    memcmp(buf, "PK\007\010", 4) == MATCH)
+	    return TYPE_GZIP;
 	
 	/* Unknown content - binary or text? */
 	if (memchr(buf, '\0', i)) return TYPE_BINARY;
