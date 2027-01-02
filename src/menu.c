@@ -245,6 +245,19 @@ char gopher_filetype(state *st, char *file, char magic)
 	if (memcmp(buf, "\115\155\0\052", 4) == MATCH) return TYPE_GOPHERPLUS_IMAGE;
 	if (memcmp(buf, "\115\155\0\053", 4) == MATCH) return TYPE_GOPHERPLUS_IMAGE;
 
+	/* RIFF containers */
+	if (memcmp(buf, "RIFF", 4) == MATCH) {
+	    /* AVI video */
+	    if (memcmp(buf + 8, "AVI ", 4) == MATCH)
+	        return TYPE_GOPHERPLUS_MOVIE;
+	    /* WebP images */
+	    if (memcmp(buf + 8, "WEBP", 4) == MATCH)
+	        return TYPE_IMAGE;
+	    /* WAV audio */
+	    if (memcmp(buf + 8, "WAVE", 4) == MATCH)
+	        return TYPE_SOUND;
+	}
+
 	/* mbox */
 	if (strstr(buf, "\nFrom: ") &&
 		strstr(buf, "\nSubject: ")) return TYPE_MIME;
