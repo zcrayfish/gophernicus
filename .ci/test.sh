@@ -116,6 +116,10 @@ for ext in txt pl py sh tcl c cpp h log conf php php3 hqx Z gz tgz tar zip bz2 r
 do
   touch "${TEMPDIR}/extensions/empty.${ext}"
 done
+for ext in bin iso o rtf so ttf
+do
+  printf "\0" > "${TEMPDIR}"/extensions/empty."${ext}"
+done
 printf "extensions\n" | src/gophernicus -h test.invalid -nf -nu -nv -nx -nf -nd -nr -r "${TEMPDIR}" > "${TEMPDIR}"/test4.output
 if ! cmp .ci/test4.answer "${TEMPDIR}"/test4.output ; then
     echo test4 round1 FAILED, diff between expected and actual output
